@@ -114,16 +114,17 @@ Assuming some route definitions:
 
 .. code-block:: yaml
 
-    # app/config/routing.yml
+    # config/routes.yaml
     my_route_to_expose:
-        pattern: /foo/{id}/bar
-        defaults: { _controller: AppBundle:Default:index }
+        path: /foo/{id}/bar
+        controller: App\Controller\DefaultController::index
         options:
             expose: true
 
     my_route_to_expose_with_defaults:
-        pattern: /blog/{page}
-        defaults: { _controller: AppBundle:Default:blog, page: 1 }
+        path: /blog/{page}
+        controller: App\Controller\DefaultController::blog
+        defaults: { page: 1 }
         options:
             expose: true
 
@@ -183,7 +184,7 @@ Moreover, you can configure a list of routes to expose in ``app/config/config.ym
 
 .. code-block:: yaml
 
-    # app/config/config.yml
+    # config/packages/fos_js_routing.yaml
     fos_js_routing:
         routes_to_expose: [ route_1, route_2, ... ]
 
@@ -196,13 +197,13 @@ patterns if you don't want to list all your routes name by name.
 
 .. code-block:: yaml
 
-    # app/config/config.yml
+    # config/packages/fos_js_routing.yaml
     fos_js_routing:
         routes_to_expose: [ en__RG__route_1, en__RG__route_2, ... ]
 
 .. code-block:: yaml
 
-    # app/config/config.yml
+    # config/packages/fos_js_routing.yaml
     fos_js_routing:
         routes_to_expose: [ '[a-z]{2}__RG__route_1', '[a-z]{2}__RG__route_2', ... ]
 
@@ -212,10 +213,10 @@ You can prevent to expose a route by configuring it as below:
 
 .. code-block:: yaml
 
-    # app/config/routing.yml
+    # config/routes.yaml
     my_very_secret_route:
-        pattern: /admin
-        defaults: { _controller: HelloBundle:Admin:index }
+        path: /admin
+        controller: App\Controller\AdminController::index
         options:
             expose: false
 
@@ -227,7 +228,7 @@ can configure a different router service if needed:
 
 .. code-block:: yaml
 
-    # app/config/config.yml
+    # config/packages/fos_js_routing.yaml
     fos_js_routing:
         router: my_router_service
 
@@ -238,7 +239,7 @@ You can enable HTTP caching as below:
 
 .. code-block:: yaml
 
-    # app/config/config.yml
+    # config/packages/fos_js_routing.yaml
     fos_js_routing:
         cache_control:
             # All are optional, defaults shown
